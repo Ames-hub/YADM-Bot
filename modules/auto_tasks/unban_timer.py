@@ -11,7 +11,11 @@ async def handle_task():
     all_bans = list_all_bans()
 
     for ban in all_bans:
-        # If the ban has expired,
+        # Check if the ban is permanent.
+        if not ban.time_to_unban or ban.time_to_unban == -1:
+            continue
+        
+        # Check If the ban has expired, unban if it did.
         if ban.time_to_unban.timestamp() <= datetime.now().timestamp():
             guild = dbguild(ban.guild_id)
             reason = f"Ban countdown as set by user with ID {ban.moderator_id} had expired"

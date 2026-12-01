@@ -2,8 +2,8 @@ from library.settings import get, set, getgroup, setgroup
 from library import datastore as ds
 from library import benchmark as bm
 from cachetools import TTLCache
+from datetime import datetime
 import essentials
-import datetime
 import logging
 import asyncio
 import dotenv
@@ -15,7 +15,7 @@ bm.benchmark("Program start")
 os.makedirs("logs", exist_ok=True)
 
 logging.basicConfig(
-    filename=f"logs/{datetime.datetime.now().strftime('%Y-%m-%d')}.log",
+    filename=f"logs/{datetime.now().strftime('%Y-%m-%d')}.log",
     level=logging.INFO,
     format="%(asctime)s:%(levelname)s:%(name)s: %(message)s",
     datefmt="%Y-%m-%d %H:%M:%S",
@@ -314,7 +314,7 @@ async def on_shard_ready(event: hikari.ShardReadyEvent) -> None:
     ds.d["myname"] = event.my_user.display_name
 
 # ------- ds.d configuration ------- #
-ds.d["time_at_boot"] = datetime.datetime.now()
+ds.d["time_at_boot"] = datetime.now()
 ds.d["myid"] = None  # Set in the on_shard_ready func.
 ds.d["myname"] = None
 ds.d["guild_name_cache"] = TTLCache(1000, 86400)  #  Used by the "handle_guilty" func to avoid spamming the API for guild name requests.

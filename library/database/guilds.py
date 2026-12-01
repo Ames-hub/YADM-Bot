@@ -2159,7 +2159,7 @@ class guild_bans:
             infraction_id:int=None
         ) -> bool:
         if ban_seconds <= 0:
-            return -1
+            ban_seconds = -1
         
         guild_name = None
         if not ds.d["guild_name_cache"].get(self.guild_id, None):
@@ -2200,7 +2200,10 @@ class guild_bans:
                     del msg
             return False
 
-        time_to_unban = datetime.datetime.now().timestamp() + ban_seconds
+        if ban_seconds != -1:
+            time_to_unban = datetime.datetime.now().timestamp() + ban_seconds
+        else:
+            time_to_unban = -1
 
         if not infraction_id:
             if mod_name_cache.get(moderator_id, None) is None:
